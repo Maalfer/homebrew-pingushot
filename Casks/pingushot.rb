@@ -17,8 +17,6 @@ cask "pingushot" do
     end
   end
 
-  depends_on macos: ">= :catalina"
-
   app "Pingushot.app"
 
   zap trash: [
