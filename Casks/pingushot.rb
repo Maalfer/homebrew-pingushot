@@ -20,10 +20,15 @@ cask "pingushot" do
   app "Pingushot.app"
 
   # La app va sin firma de desarrollador de Apple: con cuarentena puesta, el
-  # DMG actual (firmado solo por el linker) muere con SIGKILL al arrancar.
-  # Quitamos la cuarentena para que la instalación de brew arranque sin fricción.
+  # DMG (firmado ad-hoc con identidad estable) queda bloqueado al arrancar;
+  # y al actualizar, limpiamos el permiso de Grabación de pantalla anterior
+  # para que macOS lo vuelva a pedir de forma guiada en el arranque de la
+  # nueva versión (el requisito designado ligado al identificador del bundle
+  # mantiene la identidad estable, así que el permiso se conserva entre
+  # versiones normales y este reset solo actúa si quedó huérfano).
   postflight do
     system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Pingushot.app"]
+    system_command "/usr/bin/tccutil", args: ["reset", "ScreenCapture", "io.github.maalfer.pingushot"]
   end
 
   zap trash: [
