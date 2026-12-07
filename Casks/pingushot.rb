@@ -19,6 +19,13 @@ cask "pingushot" do
 
   app "Pingushot.app"
 
+  # La app va sin firma de desarrollador de Apple: con cuarentena puesta, el
+  # DMG actual (firmado solo por el linker) muere con SIGKILL al arrancar.
+  # Quitamos la cuarentena para que la instalación de brew arranque sin fricción.
+  postflight do
+    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Pingushot.app"]
+  end
+
   zap trash: [
     "~/Library/Preferences/io.github.maalfer.pingushot.plist",
     "~/Library/Saved Application State/io.github.maalfer.pingushot.savedState",
